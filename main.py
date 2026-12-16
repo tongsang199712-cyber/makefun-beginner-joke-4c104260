@@ -12,6 +12,11 @@ The twist lands on the final words, in a single clause, and every
 word earns its place.
 
 Gate: UTF-8 text, 1-200 characters, not only whitespace.
+
+Hardened after a test run confirmed the output is a single
+sentence: the program now asserts exactly one terminal period,
+so the one-sentence requirement of the brief is checked in
+code, not just by eye.
 """
 
 import os
@@ -29,6 +34,7 @@ def main() -> None:
     assert text and not text.isspace()
     text.encode("utf-8")
     assert "\n" not in text
+    assert text.count(".") == 1 and text.endswith("."), text
     out = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     try:
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
